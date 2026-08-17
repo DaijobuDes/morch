@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import {
+  createRedemptionUrl,
+  getTriggeredReplies,
+  normalizeRedemptionCode,
+} from "../src/features.js";
+
+describe("March/Morch replies", () => {
+  it("matches both terms case-insensitively and inside longer words", () => {
+    assert.deepEqual(getTriggeredReplies("MARCHing toward mOrCh"), [
+      "Morch",
+      "March",
+    ]);
+  });
+
+  it("does not reply when neither term is present", () => {
+    assert.deepEqual(getTriggeredReplies("hello there"), []);
+  });
+});
+
+describe("redemption links", () => {
+  it("creates the correct URL for every game", () => {
+    assert.equal(
+      createRedemptionUrl("genshin", "GENSHINGIFT"),
+      "https://genshin.hoyoverse.com/en/gift?code=GENSHINGIFT",
+    );
+    assert.equal(
+      createRedemptionUrl("hsr", "STARRAILGIFT"),
+      "https://hsr.hoyoverse.com/gift?code=STARRAILGIFT",
+    );
+    assert.equal(
+      createRedemptionUrl("zzz", "ZENLESSGIFT"),
+      "https://zenless.hoyoverse.com/redemption?code=ZENLESSGIFT",
+    );
+  });
+
+  it("trims and validates code input", () => {
+    assert.equal(normalizeRedemptionCode("  ABC123  "), "ABC123");
+    assert.throws(() => normalizeRedemptionCode("BAD CODE"), /letters and numbers/);
+  });
+});
