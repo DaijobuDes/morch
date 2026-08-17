@@ -10,16 +10,16 @@ export const commandData: RESTPostAPIApplicationCommandsJSONBody[] = Object.valu
 ).map((game) =>
   new SlashCommandBuilder()
     .setName(game.commandName)
-    .setDescription(`Share a ${game.displayName} redemption code.`)
+    .setDescription(`Share one or more ${game.displayName} redemption codes.`)
     .setDMPermission(false)
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
     .addStringOption((option) =>
       option
         .setName("code")
-        .setDescription("The redemption code to share.")
+        .setDescription("One or more codes, separated by spaces or commas.")
         .setRequired(true)
         .setMinLength(1)
-        .setMaxLength(64),
+        .setMaxLength(650),
     )
     .toJSON(),
 );

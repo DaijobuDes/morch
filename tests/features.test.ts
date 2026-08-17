@@ -4,6 +4,7 @@ import {
   createRedemptionUrl,
   getTriggeredReplies,
   normalizeRedemptionCode,
+  parseRedemptionCodes,
 } from "../src/features.js";
 
 describe("March/Morch replies", () => {
@@ -38,5 +39,23 @@ describe("redemption links", () => {
   it("trims and validates code input", () => {
     assert.equal(normalizeRedemptionCode("  ABC123  "), "ABC123");
     assert.throws(() => normalizeRedemptionCode("BAD CODE"), /letters and numbers/);
+  });
+
+  it("accepts multiple comma- or whitespace-separated codes", () => {
+    assert.deepEqual(
+      parseRedemptionCodes("FIRST123, SECOND456\nTHIRD789"),
+      ["FIRST123", "SECOND456", "THIRD789"],
+    );
+  });
+
+  it("removes duplicate codes case-insensitively", () => {
+    assert.deepEqual(parseRedemptionCodes("Code123, CODE123"), ["Code123"]);
+  });
+
+  it("limits a single command to ten codes", () => {
+    assert.throws(
+      () => parseRedemptionCodes("1 2 3 4 5 6 7 8 9 10 11"),
+      /at most 10/,
+    );
   });
 });

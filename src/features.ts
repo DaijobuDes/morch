@@ -35,6 +35,36 @@ export function normalizeRedemptionCode(input: string): string {
   return code;
 }
 
+export function parseRedemptionCodes(input: string): string[] {
+  const rawCodes = input
+    .trim()
+    .split(/[\s,]+/)
+    .filter(Boolean);
+
+  if (rawCodes.length === 0) {
+    throw new Error("Enter at least one redemption code.");
+  }
+
+  if (rawCodes.length > 10) {
+    throw new Error("You can share at most 10 redemption codes at once.");
+  }
+
+  const seenCodes = new Set<string>();
+  const codes: string[] = [];
+
+  for (const rawCode of rawCodes) {
+    const code = normalizeRedemptionCode(rawCode);
+    const comparisonKey = code.toLocaleLowerCase("en-US");
+
+    if (!seenCodes.has(comparisonKey)) {
+      seenCodes.add(comparisonKey);
+      codes.push(code);
+    }
+  }
+
+  return codes;
+}
+
 export function createRedemptionUrl(gameId: GameId, input: string): string {
   const code = normalizeRedemptionCode(input);
   const url = new URL(games[gameId].redemptionUrl);

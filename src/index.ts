@@ -5,7 +5,11 @@ import {
   MessageFlags,
 } from "discord.js";
 import { loadBotConfig } from "./config.js";
-import { createRedemptionUrl, getTriggeredReplies } from "./features.js";
+import {
+  createRedemptionUrl,
+  getTriggeredReplies,
+  parseRedemptionCodes,
+} from "./features.js";
 import { games, isGameId } from "./games.js";
 
 const config = loadBotConfig();
@@ -48,13 +52,18 @@ client.on(Events.InteractionCreate, async (interaction) => {
   const roleId = config.roleIds[gameId];
 
   try {
-    const code = interaction.options.getString("code", true).trim();
-    const redemptionUrl = createRedemptionUrl(gameId, code);
+    const codes = parseRedemptionCodes(
+      interaction.options.getString("code", true),
+    );
+    const codeLinks = codes.map(
+      (code) => `- [\`${code}\`](${createRedemptionUrl(gameId, code)})`,
+    );
+    const noun = codes.length === 1 ? "code" : "codes";
 
     await interaction.reply({
       content: [
-        `<@&${roleId}> New **${game.displayName}** redemption code: \`${code}\``,
-        redemptionUrl,
+        `<@&${roleId}> New **${game.displayName}** redemption ${noun}:`,
+        ...codeLinks,
       ].join("\n"),
       allowedMentions: { roles: [roleId] },
     });

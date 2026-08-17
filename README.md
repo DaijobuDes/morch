@@ -6,8 +6,9 @@ A small Discord bot with two features:
 - Replies `March` when a non-bot server message contains `Morch`.
 - Matching is case-insensitive, includes substrings, and sends both replies if both
   terms appear.
-- `/genshin code:...`, `/hsr code:...`, and `/zzz code:...` create clickable
-  HoYoverse redemption links and ping a different configured role.
+- `/genshin code:...`, `/hsr code:...`, and `/zzz code:...` accept up to ten
+  space-, comma-, or newline-separated codes. Each code becomes a short clickable
+  Markdown link, and each command pings a different configured role once.
 
 ## Requirements
 
@@ -57,6 +58,12 @@ Register the three commands in your server:
 
 ```sh
 npm run deploy
+```
+
+For example, this submits three codes in a single command:
+
+```text
+/genshin code:CODEONE CODETWO CODETHREE
 ```
 
 Start the bot during development:
