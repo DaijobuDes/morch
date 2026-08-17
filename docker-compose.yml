@@ -1,0 +1,9 @@
+name: morch
+
+services:
+  morch:
+    image: morch:latest
+    container_name: morch
+    env_file:
+      - .env
+    restart: unless-stopped
