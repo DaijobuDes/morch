@@ -56,7 +56,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
       interaction.options.getString("code", true),
     );
     const codeLinks = codes.map(
-      (code) => `- [\`${code}\`](${createRedemptionUrl(gameId, code)})`,
+      (code) => `- [\`${code}\`](<${createRedemptionUrl(gameId, code)}>)`,
     );
     const noun = codes.length === 1 ? "code" : "codes";
 
