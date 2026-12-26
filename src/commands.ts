@@ -11,7 +11,7 @@ export const commandData: RESTPostAPIApplicationCommandsJSONBody[] = Object.valu
   new SlashCommandBuilder()
     .setName(game.commandName)
     .setDescription(`Share one or more ${game.displayName} redemption codes.`)
-    .setDMPermission(false)
+    // .setDMPermission(false) // deprecated method
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
     .addStringOption((option) =>
       option

@@ -52,9 +52,10 @@ DISCORD_GUILD_ID=your_server_id
 GENSHIN_ROLE_ID=role_id_for_genshin_pings
 HSR_ROLE_ID=role_id_for_hsr_pings
 ZZZ_ROLE_ID=role_id_for_zzz_pings
+PETIT_ROLE_ID=role_id_for_petit_planet_pings
 ```
 
-Register the three commands in your server:
+Register the commands in your server:
 
 ```sh
 npm run deploy

@@ -34,6 +34,10 @@ describe("redemption links", () => {
       createRedemptionUrl("zzz", "ZENLESSGIFT"),
       "https://zenless.hoyoverse.com/redemption?code=ZENLESSGIFT",
     );
+    assert.equal(
+      createRedemptionUrl("petit", "PTPL1204PLANET"),
+      "https://planet.hoyoverse.com/en-us/redeem?code=PTPL1204PLANET",
+    )
   });
 
   it("trims and validates code input", () => {

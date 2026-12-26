@@ -17,6 +17,12 @@ export const games = {
     roleEnvironmentVariable: "ZZZ_ROLE_ID",
     redemptionUrl: "https://zenless.hoyoverse.com/redemption",
   },
+  petit: {
+    commandName: "petit",
+    displayName: "Petit Planet",
+    roleEnvironmentVariable: "PETIT_ROLE_ID",
+    redemptionUrl: "https://planet.hoyoverse.com/en-us/redeem",
+  },
 } as const;
 
 export type GameId = keyof typeof games;
